@@ -84,9 +84,9 @@ public class PoligonosApp extends Application {
 
         for (final var listaPontos : pontosPoligonos) {
             final var poligono = new Polygon();
-            for (final Point point : listaPontos) {
-                poligono.getPoints().addAll(point.x(), point.y());
-            }
+            poligono.getPoints().addAll(listaPontos.stream()
+                .flatMap(point -> Stream.of(point.x(), point.y()))
+                .toList());
 
             poligono.setFill(Color.BLUE);
             poligono.setStroke(Color.BLACK);
