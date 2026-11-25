@@ -82,16 +82,9 @@ public class PoligonosApp extends Application {
         final var root = new Pane();
         final var scene = new Scene(root, 800, 600);
 
-        for (final var listaPontos : pontosPoligonos) {
-            final var poligono = new Polygon();
-            poligono.getPoints().addAll(listaPontos.stream()
-                .flatMap(point -> Stream.of(point.x(), point.y()))
-                .toList());
-
-            poligono.setFill(Color.BLUE);
-            poligono.setStroke(Color.BLACK);
-            root.getChildren().add(poligono);
-        }
+        root.getChildren().addAll(pontosPoligonos.stream()
+            .map(PoligonosApp::criarPoligono)
+            .toList());
 
         final List<String> perimetros = perimetros().stream().map(p -> String.format("%.1f", p)).toList();
         final var label1 = newLabel("Perímetro dos Polígonos: " + perimetros, 500);
@@ -102,6 +95,16 @@ public class PoligonosApp extends Application {
         mainStage.setScene(scene);
         mainStage.setAlwaysOnTop(true);
         mainStage.show();
+    }
+
+    private static Polygon criarPoligono(final List<Point> listaPontos) {
+        final var poligono = new Polygon();
+        poligono.getPoints().addAll(listaPontos.stream()
+            .flatMap(ponto -> Stream.of(ponto.x(), ponto.y()))
+            .toList());
+        poligono.setFill(Color.BLUE);
+        poligono.setStroke(Color.BLACK);
+        return poligono;
     }
 
     private static Label newLabel(final String title, final int y) {
